@@ -5,22 +5,40 @@
   font-family: Arial, sans-serif;
 }
 
+:root {
+  color-scheme: dark;
+  --page-background: #0f172a;
+  --surface: #1e293b;
+  --surface-alt: #25334a;
+  --border: #3a4a63;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --heading: #93c5fd;
+  --accent: #60a5fa;
+  --accent-hover: #3b82f6;
+  --accent-soft: #1e3a5f;
+  --danger: #f87171;
+  --danger-soft: #4a1f28;
+  --success: #86efac;
+  --success-soft: #173b2b;
+}
+
 body {
   font-family: Arial, sans-serif;
   line-height: 1.6;
-  color: #333;
+  color: var(--text);
   max-width: 1200px;
   margin: 0 auto;
   padding: 20px;
-  background-color: #f5f5f5;
+  background-color: var(--page-background);
 }
 
 header {
   text-align: center;
   padding: 20px 0;
   margin-bottom: 30px;
-  background-color: #1a237e;
-  color: white;
+  background: linear-gradient(135deg, #1e3a8a, #312e81);
+  color: #f8fafc;
   border-radius: 5px;
 }
 
@@ -42,10 +60,10 @@ main {
 }
 
 section {
-  background-color: white;
+  background-color: var(--surface);
   padding: 20px;
   border-radius: 5px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   width: 100%;
   max-width: 500px;
 }
@@ -53,25 +71,105 @@ section {
 section h3 {
   margin-bottom: 20px;
   padding-bottom: 10px;
-  border-bottom: 1px solid #ddd;
-  color: #1a237e;
+  border-bottom: 1px solid var(--border);
+  color: var(--heading);
 }
 
 .activity-card {
   margin-bottom: 15px;
   padding: 15px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--border);
   border-radius: 5px;
-  background-color: #f9f9f9;
+  background-color: var(--surface-alt);
 }
 
 .activity-card h4 {
   margin-bottom: 10px;
-  color: #0066cc;
+  color: var(--accent);
 }
 
 .activity-card p {
   margin-bottom: 8px;
+}
+
+.participants-section {
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.participants-section h5 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--text);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.participant-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 12px;
+  background-color: var(--accent-soft);
+  color: var(--heading);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.participants-list {
+  list-style: none;
+  color: var(--text);
+}
+
+.participants-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.participants-list li:last-child {
+  border-bottom: none;
+}
+
+.participants-list .participants-empty {
+  display: block;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.delete-participant {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: 50%;
+  background-color: var(--danger-soft);
+  color: var(--danger);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.delete-participant:hover {
+  background-color: #dc2626;
+  color: #fff;
+}
+
+.delete-participant svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
 }
 
 .form-group {
@@ -88,13 +186,19 @@ section h3 {
 .form-group select {
   width: 100%;
   padding: 10px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--border);
   border-radius: 4px;
   font-size: 16px;
+  background-color: #111827;
+  color: var(--text);
+}
+
+.form-group input::placeholder {
+  color: var(--muted);
 }
 
 button {
-  background-color: #1a237e;
+  background-color: #2563eb;
   color: white;
   border: none;
   padding: 10px 15px;
@@ -105,7 +209,7 @@ button {
 }
 
 button:hover {
-  background-color: #3949ab;
+  background-color: var(--accent-hover);
 }
 
 .message {
@@ -115,21 +219,21 @@ button:hover {
 }
 
 .success {
-  background-color: #e8f5e9;
-  color: #2e7d32;
-  border: 1px solid #a5d6a7;
+  background-color: var(--success-soft);
+  color: var(--success);
+  border: 1px solid #2f855a;
 }
 
 .error {
-  background-color: #ffebee;
-  color: #c62828;
-  border: 1px solid #ef9a9a;
+  background-color: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid #9f3a46;
 }
 
 .info {
-  background-color: #d1ecf1;
-  color: #0c5460;
-  border: 1px solid #bee5eb;
+  background-color: var(--accent-soft);
+  color: var(--heading);
+  border: 1px solid #3b82f6;
 }
 
 .hidden {
@@ -140,5 +244,5 @@ footer {
   text-align: center;
   margin-top: 30px;
   padding: 20px;
-  color: #666;
+  color: var(--muted);
 }
