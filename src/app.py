@@ -43,37 +43,37 @@ activities = {
         "description": "Practice soccer skills and compete in matches",
         "schedule": "Mondays and Wednesdays, 4:00 PM - 5:30 PM",
         "max_participants": 22,
-        "participants": []
+        "participants": ["alex@mergington.edu", "jamie@mergington.edu"]
     },
     "Basketball Team": {
         "description": "Develop basketball skills and participate in team games",
         "schedule": "Tuesdays and Thursdays, 4:00 PM - 5:30 PM",
         "max_participants": 15,
-        "participants": []
+        "participants": ["riley@mergington.edu", "casey@mergington.edu"]
     },
     "Art Club": {
         "description": "Explore painting, drawing, and other visual arts",
         "schedule": "Wednesdays, 3:30 PM - 5:00 PM",
         "max_participants": 18,
-        "participants": []
+        "participants": ["taylor@mergington.edu", "jordan@mergington.edu"]
     },
     "Drama Club": {
         "description": "Practice acting and produce school theater performances",
         "schedule": "Thursdays, 3:30 PM - 5:30 PM",
         "max_participants": 20,
-        "participants": []
+        "participants": ["avery@mergington.edu", "quinn@mergington.edu"]
     },
     "Debate Team": {
         "description": "Build research, argumentation, and public speaking skills",
         "schedule": "Mondays, 3:30 PM - 5:00 PM",
         "max_participants": 16,
-        "participants": []
+        "participants": ["morgan@mergington.edu", "cameron@mergington.edu"]
     },
     "Science Olympiad": {
         "description": "Prepare for competitions in science and engineering challenges",
         "schedule": "Fridays, 3:30 PM - 5:30 PM",
         "max_participants": 18,
-        "participants": []
+        "participants": ["parker@mergington.edu", "reese@mergington.edu"]
     }
 }
 
@@ -105,3 +105,17 @@ def signup_for_activity(activity_name: str, email: str):
     # Add student
     activity["participants"].append(email)
     return {"message": f"Signed up {email} for {activity_name}"}
+
+
+@app.delete("/activities/{activity_name}/signup")
+def unregister_from_activity(activity_name: str, email: str):
+    """Unregister a student from an activity"""
+    if activity_name not in activities:
+        raise HTTPException(status_code=404, detail="Activity not found")
+
+    activity = activities[activity_name]
+    if email not in activity["participants"]:
+        raise HTTPException(status_code=404, detail="Student is not signed up for this activity")
+
+    activity["participants"].remove(email)
+    return {"message": f"Unregistered {email} from {activity_name}"}
